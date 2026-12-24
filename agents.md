@@ -5,18 +5,19 @@ This file provides the shared context that every AI agent working on this projec
 ## Project Overview
 Local-only adult (18+) Snapchat-style messaging game called **Vibes**. Players chat with multiple personas. Affinity/chemistry progress unlocks pre-recorded photos and videos stored in a local `content/` library. Media is only served after unlock conditions are met.
 
-## Current Repo State (as of Handoff 2 – Shared Types)
+## Current Repo State (as of Handoff 3 – SQLite Schema)
 - Monorepo with `frontend/` (React + Vite + TypeScript skeleton), `backend/` (Express + CORS, health check + empty `/api/personas`), root `package.json` with `concurrently` for `npm run dev`.
 - `content/` and `data/` folders planned and gitignored.
 - Frontend shows a basic “Vibes” placeholder.
 - Backend has a minimal Express server on port 3001.
 - Shared TypeScript types in `/types/index.ts` (Persona, MediaItem, UserProgress, ChatMessage, UnlockCondition).
-- No SQLite, no real API, no UI screens yet.
+- SQLite schema + migration/seed runner in `backend/migrate.js` (creates tables, indexes, and optionally seeds from content-example).
+- No real API routes yet, no UI screens yet.
 
 ## Tech Stack
 - **Frontend**: React + Vite + TypeScript
 - **Backend**: Express (Node.js)
-- **Database**: SQLite (planned, local file in `data/`)
+- **Database**: SQLite (local file in `data/vibes.db`, created by `npm run migrate --prefix backend`)
 - **Media**: Local filesystem under `content/` (gitignored)
 
 ## Goal of This Phase
@@ -38,30 +39,7 @@ Agents should clone the repo, create a branch, implement their task, and open a 
 Shared TypeScript interfaces live in `/types/index.ts` and are importable from both frontend and backend:
 
 ```ts
-import type { Persona, MediaItem, UserProgress, ChatMessage, UnlockCondition } from '../types';
+import type { Persona, MediaItem, UserProgress, ChatMessage, UnlockCondition } from '../../types';
 ```
 
-(From `frontend/src/` the relative path is `../../types`. Adjust as needed.)
-
-Defined types:
-- `Persona`
-- `MediaItem`
-- `UserProgress`
-- `ChatMessage`
-- `UnlockCondition` (JSON-based unlock rules)
-
-## Content Library Structure
-```
-content/
-├── {personaId}/
-│   ├── photos/
-│   ├── videos/
-│   └── metadata.json
-```
-
-`metadata.json` should define media items and their unlock conditions.
-
-## Notes for Agents
-- This is an adult (18+) project. All content must be pre-recorded and local.
-- Focus on making the local testing loop work: chat → affinity rises → media unlocks → media can be viewed.
-- Match the dark, mobile-first UI style of the provided mockups where relevant.
+These cover the fields needed for affinity tracking, media unlock conditions, chat history, and progress.
