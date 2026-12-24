@@ -5,12 +5,13 @@ This file provides the shared context that every AI agent working on this projec
 ## Project Overview
 Local-only adult (18+) Snapchat-style messaging game called **Vibes**. Players chat with multiple personas. Affinity/chemistry progress unlocks pre-recorded photos and videos stored in a local `content/` library. Media is only served after unlock conditions are met.
 
-## Current Repo State (as of Handoff 1)
+## Current Repo State (as of Handoff 2 – Shared Types)
 - Monorepo with `frontend/` (React + Vite + TypeScript skeleton), `backend/` (Express + CORS, health check + empty `/api/personas`), root `package.json` with `concurrently` for `npm run dev`.
 - `content/` and `data/` folders planned and gitignored.
 - Frontend shows a basic “Vibes” placeholder.
 - Backend has a minimal Express server on port 3001.
-- No shared types, no SQLite, no real API, no UI screens yet.
+- Shared TypeScript types in `/types/index.ts` (Persona, MediaItem, UserProgress, ChatMessage, UnlockCondition).
+- No SQLite, no real API, no UI screens yet.
 
 ## Tech Stack
 - **Frontend**: React + Vite + TypeScript
@@ -33,13 +34,21 @@ Agents should clone the repo, create a branch, implement their task, and open a 
 - Follow the existing monorepo structure.
 - After completing a task, ensure `npm run dev` still starts both servers cleanly.
 
-## Shared Types (to be created)
-Agents working on backend or frontend should expect (or create) TypeScript interfaces for:
+## Shared Types
+Shared TypeScript interfaces live in `/types/index.ts` and are importable from both frontend and backend:
+
+```ts
+import type { Persona, MediaItem, UserProgress, ChatMessage, UnlockCondition } from '../types';
+```
+
+(From `frontend/src/` the relative path is `../../types`. Adjust as needed.)
+
+Defined types:
 - `Persona`
 - `MediaItem`
 - `UserProgress`
 - `ChatMessage`
-- `UnlockCondition`
+- `UnlockCondition` (JSON-based unlock rules)
 
 ## Content Library Structure
 ```
