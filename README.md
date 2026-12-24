@@ -25,6 +25,7 @@ npm run dev
 /
 ├── frontend/     # React + Vite app
 ├── backend/      # Express API + SQLite
+├── types/        # Shared TypeScript interfaces (Persona, MediaItem, etc.)
 ├── content/      # Pre-recorded media (ignored by git)
 ├── data/         # SQLite databases (ignored by git)
 ├── package.json  # Root scripts (concurrent dev)
