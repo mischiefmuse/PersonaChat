@@ -1,0 +1,15 @@
+{
+  "name": "vibes-game",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only adult (18+) Snapchat-style messaging game with affinity unlocks",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
