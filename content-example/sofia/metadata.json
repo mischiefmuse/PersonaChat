@@ -1,0 +1,73 @@
+{
+  "id": "sofia",
+  "name": "Sofia",
+  "age": 28,
+  "location": "Madrid",
+  "distanceKm": 6.2,
+  "bio": "Seductive mind. Passionate soul. Let's connect beyond the surface.",
+  "personality": "Confident, sensual, and deeply passionate. She loves slow-building chemistry and teasing conversation.",
+  "tags": ["seductive", "passionate", "tease", "romantic"],
+  "pronouns": "she/her",
+  "avatar": "photos/avatar.jpg",
+  "media": [
+    {
+      "id": "sofia_photo_001",
+      "type": "photo",
+      "path": "photos/bedroom_smile.jpg",
+      "caption": "Thinking about you already...",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 30,
+          "description": "Reach 30% affinity"
+        }
+      ]
+    },
+    {
+      "id": "sofia_photo_002",
+      "type": "photo",
+      "path": "photos/lace_detail.jpg",
+      "caption": "A little closer for you",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 65,
+          "description": "Reach 65% affinity"
+        }
+      ]
+    },
+    {
+      "id": "sofia_photo_003",
+      "type": "photo",
+      "path": "photos/over_shoulder.jpg",
+      "caption": "Do you like what you see?",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 80,
+          "description": "Reach 80% affinity"
+        }
+      ]
+    },
+    {
+      "id": "sofia_video_001",
+      "type": "video",
+      "path": "videos/soft_tease.mp4",
+      "durationSec": 18,
+      "caption": "Just a little something to keep you thinking of me",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 55,
+          "description": "At least 55% affinity"
+        },
+        {
+          "type": "choice",
+          "choiceKey": "sofia_request_tease",
+          "requiredAnswer": "yes",
+          "description": "Player chooses to ask for a tease"
+        }
+      ]
+    }
+  ]
+}
