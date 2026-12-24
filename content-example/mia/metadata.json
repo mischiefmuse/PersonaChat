@@ -1,0 +1,74 @@
+{
+  "id": "mia",
+  "name": "Mia",
+  "age": 26,
+  "location": "Barcelona",
+  "distanceKm": 4.8,
+  "bio": "Playful and a little dangerous. I like to keep you guessing.",
+  "personality": "Flirty, teasing, and spontaneous. She rewards bold choices and good conversation.",
+  "tags": ["playful", "tease", "spontaneous", "flirty"],
+  "pronouns": "she/her",
+  "avatar": "photos/avatar.jpg",
+  "media": [
+    {
+      "id": "mia_photo_001",
+      "type": "photo",
+      "path": "photos/night_out.jpg",
+      "caption": "Missed you last night...",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 25,
+          "description": "Reach 25% affinity"
+        }
+      ]
+    },
+    {
+      "id": "mia_photo_002",
+      "type": "photo",
+      "path": "photos/close_up_lips.jpg",
+      "caption": "Worth it? I think so.",
+      "unlockConditions": [
+        {
+          "type": "choice",
+          "choiceKey": "mia_unlock_memory",
+          "requiredAnswer": "unlock",
+          "description": "Player taps to unlock this memory in chat"
+        }
+      ]
+    },
+    {
+      "id": "mia_video_001",
+      "type": "video",
+      "path": "videos/slow_reveal.mp4",
+      "durationSec": 22,
+      "caption": "Send a snap back and I'll show you more...",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 50,
+          "description": "At least 50% affinity"
+        },
+        {
+          "type": "choice",
+          "choiceKey": "mia_send_snap_back",
+          "requiredAnswer": "yes",
+          "description": "Player agrees to send a snap back"
+        }
+      ]
+    },
+    {
+      "id": "mia_photo_003",
+      "type": "photo",
+      "path": "photos/morning_light.jpg",
+      "caption": "Good morning... still thinking about last night",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 75,
+          "description": "Reach 75% affinity"
+        }
+      ]
+    }
+  ]
+}

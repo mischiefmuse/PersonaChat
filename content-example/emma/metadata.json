@@ -1,0 +1,74 @@
+{
+  "id": "emma",
+  "name": "Emma",
+  "age": 27,
+  "location": "Valencia",
+  "distanceKm": 8.1,
+  "bio": "Warm, confident, and always in the mood for deep conversation that turns into something more.",
+  "personality": "Affectionate and expressive. She opens up more as chemistry builds.",
+  "tags": ["warm", "confident", "expressive", "romantic"],
+  "pronouns": "she/her",
+  "avatar": "photos/avatar.jpg",
+  "media": [
+    {
+      "id": "emma_photo_001",
+      "type": "photo",
+      "path": "photos/green_lingerie.jpg",
+      "caption": "Can't stop thinking about it",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 40,
+          "description": "Reach 40% affinity"
+        }
+      ]
+    },
+    {
+      "id": "emma_photo_002",
+      "type": "photo",
+      "path": "photos/soft_smile.jpg",
+      "caption": "You're the best",
+      "unlockConditions": [
+        {
+          "type": "choice",
+          "choiceKey": "emma_compliment_response",
+          "requiredAnswer": "reciprocate",
+          "description": "Player chooses a flirty or affectionate reply"
+        }
+      ]
+    },
+    {
+      "id": "emma_video_001",
+      "type": "video",
+      "path": "videos/intimate_talk.mp4",
+      "durationSec": 30,
+      "caption": "Something special, just for you",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 70,
+          "description": "Reach 70% affinity"
+        }
+      ]
+    },
+    {
+      "id": "emma_photo_003",
+      "type": "photo",
+      "path": "photos/private_moment.jpg",
+      "caption": "Only if you're good...",
+      "unlockConditions": [
+        {
+          "type": "affinity",
+          "minAffinity": 85,
+          "description": "Reach 85% affinity"
+        },
+        {
+          "type": "choice",
+          "choiceKey": "emma_private_request",
+          "requiredAnswer": "yes",
+          "description": "Player asks for something private"
+        }
+      ]
+    }
+  ]
+}
